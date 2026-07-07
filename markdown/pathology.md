@@ -25,6 +25,7 @@ citation_volume: 77
 citation_issue: 6
 citation_firstpage: 856
 citation_lastpage: 862
+pdf_URL: "PDFS/Frazier_1927_Pathology.pdf"
 description: "E. Franklin Frazier's 1927 article 'The Pathology of Race Prejudice' published in The Forum. Historical sociology examining race relations, urban life, and social dynamics in early 20th century America."
 keywords: "Frazier, Black sociology, historical sociology, race relations"
 canonical: "https://crisisopportunity.org/articles/pathology.html"
