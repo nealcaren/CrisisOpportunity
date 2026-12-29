@@ -11,6 +11,7 @@ A digital repository of early-20th-century sociology works by Black scholars, pu
 - `preprocess.ipynb` — the build. Reads the CSVs, renders `markdown/index.md`, then runs pandoc to produce `docs/*.html` and `docs/articles/*.html`. Cache-busts CSS via `?id={random}`.
 - `add_seo_metadata.py`, `add_lazy_loading.lua`, `optimize_images.sh` — post-processing helpers touched during the SEO/perf pass.
 - `generate_llm_resources.py` — post-build helper that (a) copies `markdown/*.md` into `docs/articles/` so LLMs can fetch clean markdown, (b) writes `docs/llms.txt` (llmstxt.org format) from `articles.csv` including each article's summary, (c) injects Schema.org `ScholarlyArticle` JSON-LD into each `docs/articles/*.html` with an `abstract` field, and (d) injects a hidden `.editorial-summary` div at the end of the body for articles with an `editorial_summary:` field. Idempotent — safe to rerun. Must be rerun whenever articles are added or the notebook is rebuilt.
+- `sync_books.sh` — copies the built pages from the `nealcaren/crisis-and-opportunity-books` repo into `docs/books/`. `.github/workflows/sync-books.yml` runs it hourly and publishes any change. Edit book pages in that repo, not here: edits to them in `docs/books/` are overwritten. `shadow.html`, `shadow.epub` and `style.css` exist only here and are left alone.
 - `word/` — .docx exports (optional, commented out in the notebook).
 - `build/` — currently empty.
 
