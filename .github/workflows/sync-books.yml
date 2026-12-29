@@ -1,0 +1,51 @@
+# Keeps docs/books/ in step with the main branch of nealcaren/crisis-and-opportunity-books.
+name: Sync books pages
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: "sync-books"
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout this site
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+      - name: Checkout books pages
+        uses: actions/checkout@v4
+        with:
+          repository: nealcaren/crisis-and-opportunity-books
+          ref: main
+          path: books
+          sparse-checkout: docs
+          persist-credentials: false
+      - name: Copy pages, commit and publish if anything changed
+        working-directory: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ./sync_books.sh ../books
+          git add docs/books
+          if git diff --cached --quiet; then
+            echo "Books pages are already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync books pages from crisis-and-opportunity-books@$(git -C ../books rev-parse --short HEAD)"
+          git push origin HEAD:main
+          # A push made with the workflow token does not start other workflows, so start the deploy here.
+          gh workflow run static.yml --ref main
